@@ -1,0 +1,36 @@
+import pandas as pd
+
+# Lista para armazenar os dados
+dados = []
+
+print("Insira os dados para o DataFrame (digite 'sair' no nome para encerrar).")
+
+while True:
+    # Exemplo: Coletando Nome e Valor. Adapte conforme suas colunas.
+    nome = input("Digite o Nome: ")
+    
+    # Condição de saída
+    if nome.lower() == 'sair':
+        break
+        
+    try:
+        valor = float(input("Digite o Valor: "))
+        quantidade = int(input("Digite a Quantidade: "))
+    except ValueError:
+        print("Erro: Valor ou Quantidade inválidos. Tente novamente.")
+        continue
+
+    # Adiciona um dicionário à lista
+dados.append({
+    "Nome": nome,
+    "Valor": valor,
+    "Quantidade": quantidade
+})
+
+# Cria o DataFrame a partir da lista de dicionários
+if dados:
+    df = pd.DataFrame(dados)
+    print("\nDataFrame Criado:")
+    print(df)
+else:
+    print("\nNenhum dado foi inserido.")
